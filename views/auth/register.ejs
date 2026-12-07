@@ -1,0 +1,67 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<main id="main" class="auth-page">
+  <div class="auth-shell">
+    <div class="auth-media auth-media--register">
+      <img src="/images/products/aurelia-silk-slip-dress.jpg" alt="The Aurelia silk slip dress">
+      <div class="auth-media-copy">
+        <p class="eyebrow eyebrow--light">Join the house</p>
+        <blockquote>“Keep the pieces that make the day easier.”</blockquote>
+        <span>Velour &middot; Suzhou</span>
+      </div>
+    </div>
+
+    <div class="auth-panel">
+      <div class="auth-panel-inner auth-panel-inner--wide">
+        <p class="eyebrow">A place in the atelier</p>
+        <h1>Create an <em>account.</em></h1>
+        <p class="auth-intro">Save your details with the house and keep a record of the pieces you are considering.</p>
+
+        <% if (Object.keys(errors).length) { %>
+          <div class="form-alert" role="alert">
+            <span aria-hidden="true">!</span>
+            Please check the marked fields below.
+          </div>
+        <% } %>
+
+        <form class="auth-form" action="/register" method="post" novalidate>
+          <div class="field <%= errors.name ? 'has-error' : '' %>">
+            <label for="register-name">Full name</label>
+            <input id="register-name" type="text" name="name" value="<%= values.name %>" autocomplete="name" required>
+            <% if (errors.name) { %><p class="field-error"><%= errors.name %></p><% } %>
+          </div>
+
+          <div class="field <%= errors.email ? 'has-error' : '' %>">
+            <label for="register-email">Email address</label>
+            <input id="register-email" type="email" name="email" value="<%= values.email %>" autocomplete="email" required>
+            <% if (errors.email) { %><p class="field-error"><%= errors.email %></p><% } %>
+          </div>
+
+          <div class="field-row">
+            <div class="field <%= errors.password ? 'has-error' : '' %>">
+              <label for="register-password">Password</label>
+              <div class="password-field">
+                <input id="register-password" type="password" name="password" autocomplete="new-password" minlength="8" required>
+                <button type="button" class="password-toggle" data-toggle-password data-target="register-password" aria-label="Show password">Show</button>
+              </div>
+              <% if (errors.password) { %><p class="field-error"><%= errors.password %></p><% } else { %><p class="field-hint">At least 8 characters.</p><% } %>
+            </div>
+
+            <div class="field <%= errors.confirmPassword ? 'has-error' : '' %>">
+              <label for="register-confirm">Confirm password</label>
+              <input id="register-confirm" type="password" name="confirmPassword" autocomplete="new-password" required>
+              <% if (errors.confirmPassword) { %><p class="field-error"><%= errors.confirmPassword %></p><% } %>
+            </div>
+          </div>
+
+          <button class="btn btn-ink btn-wide" type="submit">Create account <span class="arrow" aria-hidden="true">&#8594;</span></button>
+        </form>
+
+        <p class="auth-alt">Already with us? <a href="/login">Sign in</a></p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<%- include('../partials/footer') %>

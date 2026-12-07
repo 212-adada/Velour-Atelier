@@ -1,0 +1,169 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<main id="main">
+  <section class="studio studio--form">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a><span>/</span>
+        <a href="/admin">Studio</a><span>/</span>
+        <span aria-current="page"><%= isEdit ? 'Edit piece' : 'New piece' %></span>
+      </nav>
+
+      <div class="studio-head studio-head--compact">
+        <div>
+          <p class="eyebrow"><%= isEdit ? 'Editing the catalogue' : 'Adding to the catalogue' %></p>
+          <h1><%= isEdit ? 'Edit' : 'New' %> <em>piece.</em></h1>
+          <p class="lede"><%= isEdit ? 'Adjust the details, stock or publication state of this piece.' : 'Create a piece for the storefront. Fields are validated on the server before anything is saved.' %></p>
+        </div>
+        <a class="text-link" href="/admin">Back to studio</a>
+      </div>
+
+      <% if (Object.keys(errors).length) { %>
+        <div class="form-alert form-alert--wide" role="alert">
+          <span aria-hidden="true">!</span>
+          <div><strong>Please check the form.</strong> <%= Object.values(errors)[0] %></div>
+        </div>
+      <% } %>
+
+      <form class="studio-form" action="<%= isEdit ? '/admin/products/' + product._id : '/admin/products' %>" method="post" novalidate>
+        <% if (isEdit) { %><input type="hidden" name="_method" value="PUT"><% } %>
+        <div class="form-main">
+          <section class="form-section">
+            <div class="form-section-head">
+              <span class="form-section-number">01</span>
+              <div><h2>The piece</h2><p>The name and story shown on the storefront.</p></div>
+            </div>
+
+            <div class="field <%= errors.name ? 'has-error' : '' %>">
+              <label for="name">Product name</label>
+              <input id="name" type="text" name="name" value="<%= values.name %>" maxlength="90" required data-preview-name-input>
+              <% if (errors.name) { %><p class="field-error"><%= errors.name %></p><% } else { %><p class="field-hint">Use the atelier name, not a generic product title.</p><% } %>
+            </div>
+
+            <div class="field <%= errors.description ? 'has-error' : '' %>">
+              <label for="description">Description</label>
+              <textarea id="description" name="description" rows="5" maxlength="600" required><%= values.description %></textarea>
+              <% if (errors.description) { %><p class="field-error"><%= errors.description %></p><% } else { %><p class="field-hint">A short paragraph. The storefront clamps it to three lines on the collection page.</p><% } %>
+            </div>
+
+            <div class="field-row">
+              <div class="field <%= errors.material ? 'has-error' : '' %>">
+                <label for="material">Material</label>
+                <input id="material" type="text" name="material" value="<%= values.material %>" maxlength="90" placeholder="e.g. 100% mulberry silk">
+                <% if (errors.material) { %><p class="field-error"><%= errors.material %></p><% } %>
+              </div>
+              <div class="field <%= errors.care ? 'has-error' : '' %>">
+                <label for="care">Care</label>
+                <input id="care" type="text" name="care" value="<%= values.care %>" maxlength="90" placeholder="e.g. Dry clean only">
+                <% if (errors.care) { %><p class="field-error"><%= errors.care %></p><% } %>
+              </div>
+            </div>
+          </section>
+
+          <section class="form-section">
+            <div class="form-section-head">
+              <span class="form-section-number">02</span>
+              <div><h2>Commerce</h2><p>Department, price and the number of pieces on hand.</p></div>
+            </div>
+
+            <div class="field-row field-row--three">
+              <div class="field <%= errors.category ? 'has-error' : '' %>">
+                <label for="category">Department</label>
+                <select id="category" name="category" required data-preview-category>
+                  <option value="">Choose a department</option>
+                  <% categories.forEach(function (category) { %>
+                    <option value="<%= category._id %>" <%= values.category === category._id.toString() ? 'selected' : '' %>><%= category.name %></option>
+                  <% }); %>
+                </select>
+                <% if (errors.category) { %><p class="field-error"><%= errors.category %></p><% } %>
+              </div>
+
+              <div class="field <%= errors.price ? 'has-error' : '' %>">
+                <label for="price">Price (USD)</label>
+                <input id="price" type="number" name="price" value="<%= values.price %>" min="0" step="1" required data-preview-price-input>
+                <% if (errors.price) { %><p class="field-error"><%= errors.price %></p><% } %>
+              </div>
+
+              <div class="field <%= errors.quantity ? 'has-error' : '' %>">
+                <label for="quantity">Quantity</label>
+                <input id="quantity" type="number" name="quantity" value="<%= values.quantity %>" min="0" step="1" required>
+                <% if (errors.quantity) { %><p class="field-error"><%= errors.quantity %></p><% } %>
+              </div>
+            </div>
+          </section>
+
+          <section class="form-section">
+            <div class="form-section-head">
+              <span class="form-section-number">03</span>
+              <div><h2>The image</h2><p>Use one of the atelier photographs or a full https:// URL.</p></div>
+            </div>
+
+            <div class="field <%= errors.image ? 'has-error' : '' %>">
+              <label for="image">Image path</label>
+              <div class="image-input-row">
+                <input id="image" type="text" name="image" value="<%= values.image %>" list="image-library" required data-image-input>
+                <img class="image-thumb" src="<%= values.image %>" alt="Selected product image preview" data-image-preview>
+              </div>
+              <datalist id="image-library">
+                <% imageLibrary.forEach(function (image) { %><option value="<%= image %>"></option><% }); %>
+              </datalist>
+              <% if (errors.image) { %><p class="field-error"><%= errors.image %></p><% } else { %><p class="field-hint">Choose a file from the list to preview it instantly.</p><% } %>
+            </div>
+          </section>
+
+          <section class="form-section">
+            <div class="form-section-head">
+              <span class="form-section-number">04</span>
+              <div><h2>Publication</h2><p>Control what the storefront and the public API can see.</p></div>
+            </div>
+
+            <div class="toggle-stack">
+              <label class="switch">
+                <input type="checkbox" name="published" <%= values.published ? 'checked' : '' %>>
+                <span class="switch-track" aria-hidden="true"></span>
+                <span class="switch-copy"><strong>Published</strong><small>Visible on the collection page and in the public API.</small></span>
+              </label>
+
+              <label class="switch">
+                <input type="checkbox" name="featured" <%= values.featured ? 'checked' : '' %>>
+                <span class="switch-track" aria-hidden="true"></span>
+                <span class="switch-copy"><strong>Featured</strong><small>Eligible for the three-piece window on the home page.</small></span>
+              </label>
+            </div>
+          </section>
+
+          <div class="form-actions">
+            <button class="btn btn-ink" type="submit"><%= isEdit ? 'Save changes' : 'Add to the catalogue' %> <span class="arrow" aria-hidden="true">&#8594;</span></button>
+            <a class="text-link" href="/admin">Cancel</a>
+            <span class="form-actions-note">Saved to MongoDB through Mongoose.</span>
+          </div>
+        </div>
+
+        <aside class="form-aside">
+          <p class="eyebrow">Storefront preview</p>
+          <div class="preview-card">
+            <div class="preview-media"><img src="<%= values.image %>" alt="Product preview" data-image-preview></div>
+            <div class="preview-body">
+              <span class="preview-category" data-preview-category-label>Department</span>
+              <h3 data-preview-name><%= values.name || 'New piece' %></h3>
+              <p class="preview-price" data-preview-price><%= values.price ? money(values.price) : '$—' %></p>
+              <p class="preview-desc"><%= values.description || 'The product description will appear here.' %></p>
+            </div>
+          </div>
+          <div class="aside-note">
+            <h4>Before you publish</h4>
+            <ul>
+              <li>Check the image path opens in a browser.</li>
+              <li>Stock is a whole number; zero shows as sold out.</li>
+              <li>Drafts stay hidden from shoppers.</li>
+            </ul>
+          </div>
+          <div class="aside-signature">Velour Studio &middot; <%= currentUser.initials %></div>
+        </aside>
+      </form>
+    </div>
+  </section>
+</main>
+
+<%- include('../partials/footer') %>

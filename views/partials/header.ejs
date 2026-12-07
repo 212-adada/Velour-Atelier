@@ -1,0 +1,61 @@
+<!-- Announcement, brand mark and primary navigation shared by every page. -->
+<div class="announcement">
+  <div class="container announcement-inner">
+    <span>Autumn / Winter 2026</span>
+    <span class="announcement-dot" aria-hidden="true"></span>
+    <span>Nine considered pieces, made in small batches</span>
+    <a href="/products">View the collection <span aria-hidden="true">&#8594;</span></a>
+  </div>
+</div>
+
+<header class="site-header" data-header>
+  <div class="container nav-shell">
+    <a class="brand" href="/" aria-label="Velour home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" width="42" height="42" role="img" aria-label="JS monogram">
+          <polygon points="24 2.5 42.9 13.5 42.9 34.5 24 45.5 5.1 34.5 5.1 13.5" fill="#14161A"/>
+          <polygon points="24 6.9 39 15.8 39 32.2 24 41.1 9 32.2 9 15.8" fill="none" stroke="#B08B54" stroke-width="0.9"/>
+          <text x="24" y="29.8" text-anchor="middle" font-family="Georgia, serif" font-size="15" letter-spacing="1.2" fill="#D8BE93">JS</text>
+        </svg>
+      </span>
+      <span class="brand-type">
+        <span class="brand-word">Velour</span>
+        <span class="brand-sub">By Jack Shu</span>
+      </span>
+    </a>
+
+    <nav class="site-nav" id="primary-nav" aria-label="Primary navigation">
+      <a href="/" class="<%= activeNav === 'home' ? 'is-active' : '' %>">Home</a>
+      <a href="/products" class="<%= activeNav === 'products' ? 'is-active' : '' %>">Collection</a>
+      <a href="/about" class="<%= activeNav === 'about' ? 'is-active' : '' %>">Atelier</a>
+      <a href="/api-docs" class="<%= activeNav === 'api-docs' ? 'is-active' : '' %>">REST API</a>
+      <% if (currentUser) { %>
+        <a class="nav-mobile-only" href="/account">Account</a>
+        <% if (currentUser.role === 'admin') { %><a class="nav-mobile-only" href="/admin">Studio</a><% } %>
+      <% } else { %>
+        <a class="nav-mobile-only" href="/login">Sign in</a>
+      <% } %>
+    </nav>
+
+    <div class="nav-account">
+      <% if (currentUser) { %>
+        <% if (currentUser.role === 'admin') { %>
+          <a class="nav-studio" href="/admin">Studio</a>
+        <% } %>
+        <a class="account-chip" href="/account" aria-label="Your account">
+          <span class="avatar"><%= currentUser.initials %></span>
+          <span class="account-name"><%= currentUser.name.split(' ')[0] %></span>
+        </a>
+      <% } else { %>
+        <a class="nav-signin" href="/login">Sign in</a>
+      <% } %>
+    </div>
+
+    <button class="menu-toggle" type="button" data-menu-toggle aria-controls="primary-nav" aria-expanded="false">
+      <span class="menu-toggle-label">Menu</span>
+      <span class="menu-lines" aria-hidden="true"><i></i><i></i></span>
+    </button>
+  </div>
+</header>
+
+<%- include('notice') %>

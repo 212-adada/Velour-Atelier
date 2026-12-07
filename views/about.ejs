@@ -1,0 +1,127 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<main id="main">
+  <section class="about-hero">
+    <div class="container about-hero-grid">
+      <div class="about-hero-copy">
+        <p class="eyebrow">The atelier &middot; Suzhou</p>
+        <h1>A small house<br>with a <em>long view.</em></h1>
+        <p class="lede">
+          Velour began with a simple frustration: clothes that photograph well
+          but do not live well. We wanted fewer pieces, better fabric and a
+          fit that could be adjusted to a real person.
+        </p>
+        <a class="text-link" href="/products">See what we make <span class="arrow" aria-hidden="true">&#8594;</span></a>
+      </div>
+      <figure class="about-hero-media">
+        <img src="/images/products/bastion-trench-coat.jpg" alt="The Bastion trench coat in the Velour studio">
+        <figcaption>Studio 01 &middot; The outerwear rail</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="about-story">
+    <div class="container about-grid">
+      <div class="about-aside">
+        <p class="eyebrow">Our point of view</p>
+        <h2>Fewer things,<br><em>better made.</em></h2>
+      </div>
+      <div class="about-body">
+        <p class="about-lead">
+          The collection is built around three departments and one idea:
+          a wardrobe should get easier to wear as it gets older.
+        </p>
+        <p>
+          We work in small runs because small runs let us pay attention. A
+          bolt of silk is cut, sewn and finished before the next one arrives.
+          That pace is slower, and it is the point. It means we can change a
+          strap, soften a shoulder or leave a hem a little longer when a
+          fitting asks us to.
+        </p>
+        <p>
+          Nothing here is designed to be replaced next season. The colours
+          are quiet, the lines are simple and the fabrics are chosen for the
+          way they soften with wear. If a piece needs altering, we would
+          rather adjust it than sell you another.
+        </p>
+        <div class="about-stats">
+          <div><strong><%= categoryCount %></strong><span>Departments</span></div>
+          <div><strong><%= productCount %></strong><span>Pieces in season</span></div>
+          <div><strong>01</strong><span>Atelier, one bench</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about-values">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">How we work</p>
+          <h2>Three rules<br>we do not bend.</h2>
+        </div>
+      </div>
+      <div class="value-grid">
+        <article class="value-card">
+          <span class="value-number">01</span>
+          <h3>Fabric before form</h3>
+          <p>
+            We choose the cloth first. Silk, wool and linen are selected for
+            hand, weight and how they age. The silhouette follows what the
+            fabric can honestly do.
+          </p>
+        </article>
+        <article class="value-card">
+          <span class="value-number">02</span>
+          <h3>Small batches, real fittings</h3>
+          <p>
+            Nine pieces at a time means every seam gets a second look. We cut
+            with room for a fitting and keep notes on every alteration.
+          </p>
+        </article>
+        <article class="value-card">
+          <span class="value-number">03</span>
+          <h3>Repair before replace</h3>
+          <p>
+            A loose seam is not the end of a garment. Send a piece back and
+            we will repair it where the fabric allows, for as long as we keep
+            the cloth.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="about-collage">
+    <div class="container collage-grid">
+      <figure class="collage-tall">
+        <img src="/images/products/aurelia-silk-slip-dress.jpg" alt="Silk slip dress on a mannequin">
+      </figure>
+      <figure class="collage-small">
+        <img src="/images/products/kingsley-wool-blazer.jpg" alt="Wool blazer detail">
+      </figure>
+      <figure class="collage-small">
+        <img src="/images/products/bloom-tulle-party-dress.jpg" alt="Tulle party dress">
+      </figure>
+      <div class="collage-caption">
+        <p class="eyebrow">The rails</p>
+        <p>Women, men and teens. One standard of finish across all three.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="about-cta">
+    <div class="container about-cta-inner">
+      <p class="eyebrow eyebrow--light">Visit or write</p>
+      <h2>The collection is<br><em>open.</em></h2>
+      <p>Browse the current pieces, or write to the atelier for a private fitting in Suzhou.</p>
+      <div class="about-cta-actions">
+        <a class="btn btn-light" href="/products">Shop the collection <span class="arrow" aria-hidden="true">&#8594;</span></a>
+        <a class="text-link text-link--light" href="mailto:atelier@velour.store">atelier@velour.store</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/footer') %>

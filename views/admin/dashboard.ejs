@@ -1,0 +1,132 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<main id="main">
+  <section class="studio">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a><span>/</span><span aria-current="page">Studio</span>
+      </nav>
+
+      <div class="studio-head">
+        <div>
+          <p class="eyebrow">Atelier workspace &middot; <%= currentUser.name %></p>
+          <h1>Product <em>studio.</em></h1>
+          <p class="lede">The catalogue, the stock and the published edit — all in one place. Signed in as <strong><%= currentUser.email %></strong>.</p>
+        </div>
+        <a class="btn btn-ink" href="/admin/products/new">New piece <span class="arrow" aria-hidden="true">&#8594;</span></a>
+      </div>
+
+      <div class="stat-grid">
+        <article class="stat-card">
+          <span class="stat-label">Catalogue</span>
+          <strong><%= stats.total %></strong>
+          <span class="stat-note">pieces in the database</span>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Published</span>
+          <strong><%= stats.published %></strong>
+          <span class="stat-note"><%= stats.drafts %> draft<%= stats.drafts === 1 ? '' : 's' %> held back</span>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Low stock</span>
+          <strong><%= stats.lowStock %></strong>
+          <span class="stat-note">five units or fewer</span>
+        </article>
+        <article class="stat-card stat-card--dark">
+          <span class="stat-label">Units on hand</span>
+          <strong><%= stats.inventory %></strong>
+          <span class="stat-note"><%= stats.categories %> departments &middot; full CRUD</span>
+        </article>
+      </div>
+
+      <div class="studio-panel">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">The catalogue</p>
+            <h2>All pieces</h2>
+          </div>
+          <div class="panel-head-actions">
+            <a class="text-link" href="/products" target="_blank" rel="noopener">View storefront <span class="arrow" aria-hidden="true">&#8594;</span></a>
+          </div>
+        </div>
+
+        <% if (products.length) { %>
+          <div class="table-wrap">
+            <table class="studio-table">
+              <thead>
+                <tr>
+                  <th>Piece</th>
+                  <th>Department</th>
+                  <th class="align-right">Price</th>
+                  <th class="align-right">Stock</th>
+                  <th>Status</th>
+                  <th>Updated</th>
+                  <th class="align-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <% products.forEach(function (product) { %>
+                  <tr>
+                    <td>
+                      <div class="table-product">
+                        <img src="<%= product.image %>" alt="<%= product.name %>" loading="lazy">
+                        <div>
+                          <a class="table-name" href="/products/<%= product.slug %>" target="_blank" rel="noopener"><%= product.name %></a>
+                          <span class="table-slug">/products/<%= product.slug %></span>
+                        </div>
+                      </div>
+                    </td>
+                    <td><span class="table-category"><%= product.category.name %></span></td>
+                    <td class="align-right table-price"><%= money(product.price) %></td>
+                    <td class="align-right">
+                      <span class="table-stock <%= product.quantity <= 5 ? 'is-low' : '' %>"><%= product.quantity %></span>
+                    </td>
+                    <td>
+                      <% if (product.published) { %>
+                        <span class="badge badge--published">Published</span>
+                      <% } else { %>
+                        <span class="badge badge--draft">Draft</span>
+                      <% } %>
+                      <% if (product.featured) { %><span class="badge badge--featured">Featured</span><% } %>
+                    </td>
+                    <td class="table-date"><%= dateLabel(product.updatedAt) %></td>
+                    <td class="align-right">
+                      <div class="table-actions">
+                        <a class="table-action" href="/admin/products/<%= product._id %>/edit">Edit</a>
+                        <form action="/admin/products/<%= product._id %>" method="post" data-confirm="Remove “<%= product.name %>” from the catalogue? This cannot be undone.">
+                          <input type="hidden" name="_method" value="DELETE">
+                          <button class="table-action table-action--danger" type="submit">Delete</button>
+                        </form>
+                      </div>
+                    </td>
+                  </tr>
+                <% }); %>
+              </tbody>
+            </table>
+          </div>
+        <% } else { %>
+          <div class="empty-state empty-state--studio">
+            <p class="eyebrow">An empty rail</p>
+            <h3>Add the first piece.</h3>
+            <p>The catalogue is empty. Create a product to begin the collection.</p>
+            <a class="btn btn-ink" href="/admin/products/new">New piece</a>
+          </div>
+        <% } %>
+      </div>
+
+      <div class="studio-notes">
+        <div>
+          <p class="eyebrow">A note on drafts</p>
+          <p>Draft pieces are hidden from the storefront and the public API, but remain visible to you here and in the studio preview.</p>
+        </div>
+        <div>
+          <p class="eyebrow">REST API</p>
+          <p>Every action in this studio maps to a JWT-protected endpoint. <a href="/api-docs">Read the developer reference</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include('../partials/footer') %>

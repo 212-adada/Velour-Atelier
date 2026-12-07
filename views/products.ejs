@@ -1,0 +1,105 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<%
+  const linkForCategory = (slug) => {
+    const params = new URLSearchParams();
+    if (slug) params.set('category', slug);
+    if (searchTerm) params.set('q', searchTerm);
+    if (sort !== 'newest') params.set('sort', sort);
+    const query = params.toString();
+    return '/products' + (query ? '?' + query : '');
+  };
+  const pageLink = (n) => '/products?' + [queryBase, 'page=' + n].filter(Boolean).join('&');
+%>
+
+<main id="main">
+  <section class="page-head">
+    <div class="container">
+      <div class="page-head-row">
+        <div>
+          <p class="eyebrow">Autumn / Winter 2026</p>
+          <h1>The <em>collection.</em></h1>
+        </div>
+        <p class="page-head-note"><%= total %> pieces &middot; <%= categories.length %> departments</p>
+      </div>
+      <p class="lede page-lede">
+        Every piece is cut in a small batch, finished by hand and kept in the
+        collection only while the fabric lasts.
+      </p>
+    </div>
+  </section>
+
+  <section class="catalogue">
+    <div class="container">
+      <div class="filter-bar">
+        <div class="chips" aria-label="Filter by department">
+          <a class="chip <%= !activeCategory ? 'is-active' : '' %>" href="<%= linkForCategory(null) %>">All <span><%= allCount %></span></a>
+          <% categories.forEach(function (category, index) { %>
+            <a class="chip <%= activeCategory && activeCategory.slug === category.slug ? 'is-active' : '' %>" href="<%= linkForCategory(category.slug) %>">
+              <%= category.name %> <span><%= categoryCounts[index] %></span>
+            </a>
+          <% }); %>
+        </div>
+
+        <form class="shop-search" action="/products" method="get" role="search">
+          <% if (activeCategory) { %><input type="hidden" name="category" value="<%= activeCategory.slug %>"><% } %>
+          <% if (sort !== 'newest') { %><input type="hidden" name="sort" value="<%= sort %>"><% } %>
+          <label class="sr-only" for="collection-search">Search the collection</label>
+          <input id="collection-search" type="search" name="q" value="<%= searchTerm %>" placeholder="Search by name or fabric" autocomplete="off">
+          <button type="submit" aria-label="Search">Search</button>
+        </form>
+
+        <form class="sort-form" action="/products" method="get">
+          <% if (activeCategory) { %><input type="hidden" name="category" value="<%= activeCategory.slug %>"><% } %>
+          <% if (searchTerm) { %><input type="hidden" name="q" value="<%= searchTerm %>"><% } %>
+          <label for="sort">Sort</label>
+          <select id="sort" name="sort" data-auto-submit>
+            <option value="newest" <%= sort === 'newest' ? 'selected' : '' %>>Newest</option>
+            <option value="price-asc" <%= sort === 'price-asc' ? 'selected' : '' %>>Price, low to high</option>
+            <option value="price-desc" <%= sort === 'price-desc' ? 'selected' : '' %>>Price, high to low</option>
+            <option value="name" <%= sort === 'name' ? 'selected' : '' %>>Name, A–Z</option>
+          </select>
+        </form>
+      </div>
+
+      <p class="result-note">
+        <% if (activeCategory) { %>
+          Showing <strong><%= total %></strong> pieces in <strong><%= activeCategory.name %></strong>
+        <% } else if (searchTerm) { %>
+          <strong><%= total %></strong> pieces match “<%= searchTerm %>”
+        <% } else { %>
+          Showing all <strong><%= total %></strong> pieces
+        <% } %>
+        <% if (searchTerm || activeCategory) { %>
+          <a href="/products">Clear filters</a>
+        <% } %>
+      </p>
+
+      <% if (products.length) { %>
+        <div class="grid grid-3 product-grid">
+          <% products.forEach(function (product) { %>
+            <%- include('partials/product-card', { product: product }) %>
+          <% }); %>
+        </div>
+      <% } else { %>
+        <div class="empty-state">
+          <p class="eyebrow">Nothing in this edit</p>
+          <h3>Try a different line of enquiry.</h3>
+          <p>We could not find a piece matching those filters. Clear the search or browse the full collection.</p>
+          <a class="btn btn-ink" href="/products">View all pieces</a>
+        </div>
+      <% } %>
+
+      <% if (pages > 1) { %>
+        <nav class="pagination" aria-label="Collection pages">
+          <% if (page > 1) { %><a href="<%= pageLink(page - 1) %>" aria-label="Previous page">&#8592; Previous</a><% } %>
+          <span>Page <%= page %> of <%= pages %></span>
+          <% if (page < pages) { %><a href="<%= pageLink(page + 1) %>" aria-label="Next page">Next &#8594;</a><% } %>
+        </nav>
+      <% } %>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/footer') %>

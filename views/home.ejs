@@ -1,0 +1,132 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<main id="main">
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">The Autumn Collection &middot; 2026</p>
+        <h1>A quieter<br>kind of <em>dressing.</em></h1>
+        <p class="lede">
+          Velour is a small-batch dress atelier in Suzhou. We cut for movement,
+          finish by hand and design for the years after the season ends.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-ink" href="/products">Explore the collection <span class="arrow" aria-hidden="true">&#8594;</span></a>
+          <a class="text-link" href="/about">Inside the atelier</a>
+        </div>
+        <dl class="hero-facts">
+          <div><dt><%= productCount %></dt><dd>Pieces in season</dd></div>
+          <div><dt>03</dt><dd>Departments</dd></div>
+          <div><dt>01</dt><dd>Small batch at a time</dd></div>
+        </dl>
+      </div>
+
+      <figure class="hero-figure">
+        <div class="hero-frame">
+          <img src="/images/hero.jpg" alt="A model wearing an ivory silk dress in the Velour atelier" fetchpriority="high">
+        </div>
+        <figcaption class="hero-plate">
+          <span class="hero-plate-index">Look 01</span>
+          <span class="hero-plate-name">The Aurelia slip, in sandwashed silk</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <div class="service-marquee" aria-label="Atelier values">
+    <div class="service-track">
+      <span>Considered fabrics</span><i aria-hidden="true">&#10022;</i>
+      <span>Small-batch production</span><i aria-hidden="true">&#10022;</i>
+      <span>Made to be altered</span><i aria-hidden="true">&#10022;</i>
+      <span>Private fittings by appointment</span><i aria-hidden="true">&#10022;</i>
+      <span>Considered fabrics</span><i aria-hidden="true">&#10022;</i>
+      <span>Small-batch production</span><i aria-hidden="true">&#10022;</i>
+      <span>Made to be altered</span><i aria-hidden="true">&#10022;</i>
+      <span>Private fittings by appointment</span><i aria-hidden="true">&#10022;</i>
+    </div>
+  </div>
+
+  <section class="departments">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">The wardrobe</p>
+          <h2>Three departments,<br>one point of view.</h2>
+        </div>
+        <a class="text-link" href="/products">Shop everything <span class="arrow" aria-hidden="true">&#8594;</span></a>
+      </div>
+
+      <div class="dept-grid">
+        <% categories.forEach(function (category, index) { %>
+          <a class="dept-card" href="/products?category=<%= category.slug %>">
+            <figure>
+              <img src="<%= category.image %>" alt="<%= category.name %> at Velour" loading="lazy">
+              <figcaption class="dept-caption">
+                <span class="dept-index">0<%= index + 1 %> / <%= category.name %></span>
+                <h3><%= category.name %></h3>
+                <p><%= category.description %></p>
+                <span class="dept-count"><%= category.count %> pieces <span aria-hidden="true">&#8594;</span></span>
+              </figcaption>
+            </figure>
+          </a>
+        <% }); %>
+      </div>
+    </div>
+  </section>
+
+  <section class="featured">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">In the window</p>
+          <h2>Pieces worth<br><em>keeping.</em></h2>
+        </div>
+        <p class="section-note">A short edit from the Autumn collection, chosen for the way they move and the way they last.</p>
+      </div>
+
+      <div class="grid grid-3 product-grid">
+        <% featured.forEach(function (product) { %>
+          <%- include('partials/product-card', { product: product }) %>
+        <% }); %>
+      </div>
+    </div>
+  </section>
+
+  <section class="editorial">
+    <div class="container editorial-grid">
+      <figure class="editorial-media">
+        <img src="/images/products/nocturne-velvet-gown.jpg" alt="The Nocturne velvet gown in the studio" loading="lazy">
+        <span class="editorial-caption">Atelier note 004 &middot; The evening room</span>
+      </figure>
+      <div class="editorial-copy">
+        <p class="eyebrow eyebrow--light">The house</p>
+        <h2>Cut once.<br><em>Keep forever.</em></h2>
+        <p>
+          We do not design for a single evening. Each piece begins with a
+          fabric, a line and a question: will this still feel right in five
+          years? That question is why we keep the collection small.
+        </p>
+        <ul class="editorial-points">
+          <li><span>01</span><div><strong>Fabric first</strong><p>Silk, wool and linen chosen for how they age, not how they photograph.</p></div></li>
+          <li><span>02</span><div><strong>Made in small batches</strong><p>Nine pieces at a time, so every seam gets a second look.</p></div></li>
+          <li><span>03</span><div><strong>Yours to alter</strong><p>Every piece is cut with room for a real fitting and a longer life.</p></div></li>
+        </ul>
+        <a class="text-link text-link--light" href="/about">Read the atelier story <span class="arrow" aria-hidden="true">&#8594;</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="quote-band">
+    <div class="container">
+      <p class="eyebrow">From the studio</p>
+      <blockquote>
+        “A good dress should not announce itself. It should give the person
+        wearing it the room to do that.”
+      </blockquote>
+      <p class="signature">Jack Shu &middot; Creative director</p>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/footer') %>

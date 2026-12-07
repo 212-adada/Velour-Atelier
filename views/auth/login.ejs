@@ -1,0 +1,50 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<main id="main" class="auth-page">
+  <div class="auth-shell">
+    <div class="auth-media">
+      <img src="/images/products/nocturne-velvet-gown.jpg" alt="The Nocturne velvet gown">
+      <div class="auth-media-copy">
+        <p class="eyebrow eyebrow--light">Private client</p>
+        <blockquote>“The room changes when the clothes are quiet.”</blockquote>
+        <span>Atelier note 004</span>
+      </div>
+    </div>
+
+    <div class="auth-panel">
+      <div class="auth-panel-inner">
+        <p class="eyebrow">Welcome back</p>
+        <h1>Sign <em>in.</em></h1>
+        <p class="auth-intro">Your account keeps your details with the atelier and opens the studio for administrators.</p>
+
+        <% if (error) { %>
+          <div class="form-alert" role="alert"><span aria-hidden="true">!</span><%= error %></div>
+        <% } %>
+
+        <form class="auth-form" action="/login" method="post" novalidate>
+          <input type="hidden" name="next" value="<%= next %>">
+          <div class="field">
+            <label for="login-email">Email address</label>
+            <input id="login-email" type="email" name="email" value="<%= values.email %>" autocomplete="email" required autofocus>
+          </div>
+
+          <div class="field">
+            <label for="login-password">Password</label>
+            <div class="password-field">
+              <input id="login-password" type="password" name="password" autocomplete="current-password" required>
+              <button type="button" class="password-toggle" data-toggle-password data-target="login-password" aria-label="Show password">Show</button>
+            </div>
+          </div>
+
+          <button class="btn btn-ink btn-wide" type="submit">Sign in <span class="arrow" aria-hidden="true">&#8594;</span></button>
+        </form>
+
+        <p class="auth-alt">New to Velour? <a href="/register">Create an account</a></p>
+        <p class="auth-small">Course review: the seeded administrator and customer accounts are listed in <code>README.md</code>.</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,115 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<main id="main">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a><span>/</span>
+      <a href="/products">Collection</a><span>/</span>
+      <a href="/products?category=<%= product.category.slug %>"><%= product.category.name %></a><span>/</span>
+      <span aria-current="page"><%= product.name %></span>
+    </nav>
+
+    <% if (!product.published) { %>
+      <div class="draft-banner">
+        <strong>Studio draft</strong>
+        This piece is not published. Only a signed-in administrator can see this page.
+      </div>
+    <% } %>
+
+    <article class="product-detail">
+      <div class="detail-media">
+        <img src="<%= product.image %>" alt="<%= product.name %>">
+        <span class="detail-index">Velour &middot; <%= product.category.name %> &middot; 2026</span>
+      </div>
+
+      <div class="detail-copy">
+        <p class="eyebrow"><%= product.category.name %> / The collection</p>
+        <h1><%= product.name %></h1>
+        <p class="detail-price"><%= money(product.price) %></p>
+        <p class="detail-description"><%= product.description %></p>
+
+        <div class="detail-stock">
+          <span class="stock-dot <%= product.quantity === 0 ? 'is-out' : '' %>" aria-hidden="true"></span>
+          <span><%= product.quantity === 0 ? 'Sold out for this batch' : product.quantity <= 3 ? 'Only ' + product.quantity + ' left in this batch' : 'In stock · ready to send' %></span>
+        </div>
+
+        <dl class="detail-specs">
+          <div><dt>Department</dt><dd><%= product.category.name %></dd></div>
+          <div><dt>Material</dt><dd><%= product.material || 'Small-batch fabric' %></dd></div>
+          <div><dt>Care</dt><dd><%= product.care || 'Follow the care label' %></dd></div>
+          <div><dt>Reference</dt><dd>VLR–<%= product._id.toString().slice(-6).toUpperCase() %></dd></div>
+        </dl>
+
+        <div class="detail-actions">
+          <a class="btn btn-ink" href="mailto:atelier@velour.store?subject=<%= encodeURIComponent('Enquiry: ' + product.name) %>">Enquire about this piece</a>
+          <a class="text-link" href="/products?category=<%= product.category.slug %>">More in <%= product.category.name %></a>
+        </div>
+
+        <p class="detail-note">
+          Every piece is finished in the Suzhou atelier. Write to us for
+          measurements, fabric swatches or a private fitting.
+        </p>
+
+        <% if (currentUser && currentUser.role === 'admin') { %>
+          <div class="admin-inline">
+            <span class="admin-inline-label">Studio actions</span>
+            <a class="btn btn-ghost btn-small" href="/admin/products/<%= product._id %>/edit">Edit piece</a>
+            <form action="/admin/products/<%= product._id %>" method="post" data-confirm="Remove “<%= product.name %>” from the catalogue?">
+              <input type="hidden" name="_method" value="DELETE">
+              <button class="btn btn-danger btn-small" type="submit">Delete</button>
+            </form>
+          </div>
+        <% } %>
+      </div>
+    </article>
+
+    <section class="detail-notes">
+      <div class="detail-note-block">
+        <p class="eyebrow">The cut</p>
+        <h3>Made to be worn, not saved.</h3>
+        <p>
+          The collection is cut with room for a real body and a real day.
+          If you are between sizes, write to the atelier and we will send
+          the flat measurements for this piece.
+        </p>
+      </div>
+      <div class="detail-note-block">
+        <p class="eyebrow">The finish</p>
+        <h3>Small batch, second look.</h3>
+        <p>
+          Each piece passes through the studio twice: once at the cut and
+          once at the finish. Loose threads, uneven hems and hard edges are
+          corrected before anything leaves the atelier.
+        </p>
+      </div>
+      <div class="detail-note-block">
+        <p class="eyebrow">The aftercare</p>
+        <h3>Keep it for longer.</h3>
+        <p>
+          We keep notes on every fabric we use. If a seam needs attention,
+          send the piece back and we will repair it where we can.
+        </p>
+      </div>
+    </section>
+
+    <% if (related.length) { %>
+      <section class="related">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Continue the edit</p>
+            <h2>Also in <em><%= product.category.name %></em></h2>
+          </div>
+          <a class="text-link" href="/products?category=<%= product.category.slug %>">See the department <span class="arrow" aria-hidden="true">&#8594;</span></a>
+        </div>
+        <div class="grid grid-3">
+          <% related.forEach(function (item) { %>
+            <%- include('partials/product-card', { product: item }) %>
+          <% }); %>
+        </div>
+      </section>
+    <% } %>
+  </div>
+</main>
+
+<%- include('partials/footer') %>

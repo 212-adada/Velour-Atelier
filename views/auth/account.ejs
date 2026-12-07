@@ -1,0 +1,53 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<main id="main">
+  <section class="account-page">
+    <div class="container">
+      <p class="eyebrow">Your account</p>
+      <h1>Good to see you,<br><em><%= account.name.split(' ')[0] %>.</em></h1>
+
+      <div class="account-grid">
+        <article class="account-card account-card--identity">
+          <div class="account-avatar"><%= account.initials %></div>
+          <div>
+            <p class="eyebrow"><%= account.role === 'admin' ? 'Atelier administrator' : 'Private client' %></p>
+            <h2><%= account.name %></h2>
+            <p class="account-email"><%= account.email %></p>
+            <p class="account-since">With the house since <strong><%= dateLabel(account.createdAt) %></strong></p>
+          </div>
+        </article>
+
+        <article class="account-card">
+          <h3>Your next step</h3>
+          <% if (account.role === 'admin') { %>
+            <p>You have access to the product studio. Add a piece, adjust stock or publish a draft from the workspace.</p>
+            <a class="btn btn-ink" href="/admin">Open the studio <span class="arrow" aria-hidden="true">&#8594;</span></a>
+          <% } else { %>
+            <p>The current collection is open. Browse the departments, or write to the atelier for measurements and a private fitting.</p>
+            <a class="btn btn-ink" href="/products">Browse the collection <span class="arrow" aria-hidden="true">&#8594;</span></a>
+          <% } %>
+        </article>
+
+        <article class="account-card">
+          <h3>Account details</h3>
+          <dl class="account-details">
+            <div><dt>Name</dt><dd><%= account.name %></dd></div>
+            <div><dt>Email</dt><dd><%= account.email %></dd></div>
+            <div><dt>Access</dt><dd><%= account.role === 'admin' ? 'Administrator' : 'Customer' %></dd></div>
+            <div><dt>Member since</dt><dd><%= dateLabel(account.createdAt) %></dd></div>
+          </dl>
+        </article>
+      </div>
+
+      <div class="account-footer">
+        <a class="text-link" href="/api-docs">Developer reference</a>
+        <form action="/logout" method="post">
+          <button class="text-link text-link--button" type="submit">Sign out</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,27 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<main id="main">
+  <section class="error-page">
+    <div class="container error-shell">
+      <div class="error-number"><%= statusCode %></div>
+      <div class="error-copy">
+        <p class="eyebrow">The atelier</p>
+        <h1>Something slipped<br>off the <em>rail.</em></h1>
+        <p class="lede"><%= message %></p>
+        <div class="error-actions">
+          <a class="btn btn-ink" href="/">Return home</a>
+          <a class="text-link" href="/products">Browse the collection</a>
+        </div>
+        <% if (stack) { %>
+          <details class="error-stack">
+            <summary>Developer detail</summary>
+            <pre><%= stack %></pre>
+          </details>
+        <% } %>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/footer') %>

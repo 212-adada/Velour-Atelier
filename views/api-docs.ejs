@@ -1,0 +1,185 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<main id="main">
+  <section class="api-hero">
+    <div class="container">
+      <p class="eyebrow">Developer reference &middot; COMP229 Project</p>
+      <h1>The Velour <em>API.</em></h1>
+      <p class="lede api-lede">
+        The storefront and the product studio share one MongoDB catalogue.
+        This reference documents the JSON endpoints and the JWT rules behind
+        the atelier.
+      </p>
+      <div class="api-meta">
+        <div class="api-meta-item"><span class="meta-label">Base URL</span><code><%= baseUrl %>/api</code></div>
+        <div class="api-meta-item"><span class="meta-label">Authentication</span><code>JWT &middot; Bearer / HTTP-only cookie</code></div>
+        <div class="api-meta-item"><span class="meta-label">Database</span><code>MongoDB &middot; Mongoose</code></div>
+        <div class="api-meta-item"><span class="meta-label">Content type</span><code>application/json</code></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="api-body">
+    <div class="container api-grid">
+      <div class="api-content">
+        <section class="api-section" id="authentication">
+          <div class="api-section-head">
+            <span class="api-number">01</span>
+            <div><p class="eyebrow">Authentication</p><h2>Get a token, then keep it.</h2></div>
+          </div>
+          <p>
+            Registration creates a customer account. The seeded administrator
+            is the only account allowed to write to the catalogue. A successful
+            login returns a signed JWT and also sets it in an HTTP-only cookie
+            for the EJS site.
+          </p>
+          <div class="code-window">
+            <div class="code-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="code-name">POST /api/auth/login</span></div>
+            <pre><code>{
+  "email": "admin@velour.store",
+  "password": "VelourAdmin2026"
+}
+
+HTTP/1.1 200 OK
+{
+  "status": "success",
+  "token": "eyJhbGciOiJIUzI1NiIs...",
+  "data": {
+    "user": {
+      "name": "Jack Shu",
+      "email": "admin@velour.store",
+      "role": "admin"
+    }
+  }
+}</code></pre>
+          </div>
+          <p class="api-note">
+            Send the token as <code>Authorization: Bearer &lt;token&gt;</code>.
+            The browser form uses the cookie instead, so no token is exposed to
+            JavaScript.
+          </p>
+        </section>
+
+        <section class="api-section" id="endpoints">
+          <div class="api-section-head">
+            <span class="api-number">02</span>
+            <div><p class="eyebrow">Endpoints</p><h2>The product resource.</h2></div>
+          </div>
+          <div class="table-wrap">
+            <table class="api-table">
+              <thead><tr><th>Method</th><th>Endpoint</th><th>Access</th><th>Action</th></tr></thead>
+              <tbody>
+                <tr><td><span class="method method--post">POST</span></td><td><code>/api/auth/register</code></td><td>Public</td><td>Create a customer account</td></tr>
+                <tr><td><span class="method method--post">POST</span></td><td><code>/api/auth/login</code></td><td>Public</td><td>Return a JWT</td></tr>
+                <tr><td><span class="method method--get">GET</span></td><td><code>/api/auth/me</code></td><td>Bearer</td><td>Current signed-in profile</td></tr>
+                <tr><td><span class="method method--get">GET</span></td><td><code>/api/products</code></td><td>Public</td><td>List products; drafts visible to admin only</td></tr>
+                <tr><td><span class="method method--get">GET</span></td><td><code>/api/products/:id</code></td><td>Public</td><td>One product by MongoDB id</td></tr>
+                <tr><td><span class="method method--post">POST</span></td><td><code>/api/products</code></td><td>Admin JWT</td><td>Create a product</td></tr>
+                <tr><td><span class="method method--put">PUT</span></td><td><code>/api/products/:id</code></td><td>Admin JWT</td><td>Update a product</td></tr>
+                <tr><td><span class="method method--delete">DELETE</span></td><td><code>/api/products/:id</code></td><td>Admin JWT</td><td>Delete a product</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="api-params">
+            <h3>Collection query parameters</h3>
+            <ul>
+              <li><code>name</code> — case-insensitive product-name search.</li>
+              <li><code>category</code> — department slug: <code>women</code>, <code>men</code> or <code>teens</code>.</li>
+              <li><code>sort</code> — <code>newest</code>, <code>oldest</code>, <code>price-asc</code>, <code>price-desc</code> or <code>name</code>.</li>
+              <li><code>page</code> / <code>limit</code> — pagination; limit is capped at 50.</li>
+              <li><code>published</code> — admin token only; <code>true</code> or <code>false</code>.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="api-section" id="sample">
+          <div class="api-section-head">
+            <span class="api-number">03</span>
+            <div><p class="eyebrow">A complete round trip</p><h2>Read, create, update, delete.</h2></div>
+          </div>
+          <div class="code-window code-window--light">
+            <div class="code-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="code-name">cURL sequence</span></div>
+            <pre><code># 1. Get the admin token
+curl -X POST <%= baseUrl %>/api/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{"email":"admin@velour.store","password":"VelourAdmin2026"}'
+
+# 2. Create a product
+curl -X POST <%= baseUrl %>/api/products \
+  -H "Authorization: Bearer $TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Sable Cashmere Scarf","description":"A soft scarf.","price":95,"quantity":10,"category":"<CATEGORY_ID>","material":"Cashmere","care":"Dry clean","image":"/images/products/aurelia-silk-slip-dress.jpg","published":true}'
+
+# 3. Update it
+curl -X PUT <%= baseUrl %>/api/products/$ID \
+  -H "Authorization: Bearer $TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"price":89,"quantity":12}'
+
+# 4. Delete it
+curl -X DELETE <%= baseUrl %>/api/products/$ID \
+  -H "Authorization: Bearer $TOKEN"</code></pre>
+          </div>
+          <p class="api-note">
+            The editable <%= productCount %>-record catalogue is also exercised
+            by the included Postman collection. Download it and run
+            <code>npm run test:api</code> for a repeatable check.
+          </p>
+          <a class="btn btn-ghost" href="/downloads/Velour-API.postman_collection.json" download>Download Postman collection <span class="arrow" aria-hidden="true">&#8595;</span></a>
+        </section>
+
+        <section class="api-section" id="status">
+          <div class="api-section-head">
+            <span class="api-number">04</span>
+            <div><p class="eyebrow">Conventions</p><h2>Status codes and shape.</h2></div>
+          </div>
+          <div class="status-grid">
+            <div><strong>200</strong><span>Read or update succeeded</span></div>
+            <div><strong>201</strong><span>Product or account created</span></div>
+            <div><strong>400</strong><span>Validation failed</span></div>
+            <div><strong>401</strong><span>Missing or invalid JWT</span></div>
+            <div><strong>403</strong><span>Signed in, but not an admin</span></div>
+            <div><strong>404</strong><span>Unknown id or draft</span></div>
+          </div>
+          <p>
+            Successful responses use <code>{ status: "success", ... }</code>.
+            Failures use <code>{ status: "fail", message: "..." }</code>, with a
+            field-level <code>errors</code> object when validation is involved.
+          </p>
+        </section>
+      </div>
+
+      <aside class="api-aside">
+        <div class="api-aside-card api-aside-card--dark">
+          <p class="eyebrow eyebrow--light">Security notes</p>
+          <h3>Built for a real session.</h3>
+          <ul>
+            <li>Passwords hashed with bcrypt, cost 12.</li>
+            <li>JWT signed with a server-side secret.</li>
+            <li>HTTP-only cookie for the EJS site.</li>
+            <li>Role guard on every write route.</li>
+            <li>Login attempts rate-limited.</li>
+          </ul>
+        </div>
+        <div class="api-aside-card">
+          <p class="eyebrow">Stack</p>
+          <dl class="stack-list">
+            <div><dt>Runtime</dt><dd>Node.js</dd></div>
+            <div><dt>Server</dt><dd>Express 4</dd></div>
+            <div><dt>Views</dt><dd>EJS</dd></div>
+            <div><dt>Data</dt><dd>MongoDB + Mongoose</dd></div>
+            <div><dt>Auth</dt><dd>JWT + bcrypt</dd></div>
+          </dl>
+        </div>
+        <div class="api-aside-card api-aside-card--quiet">
+          <p class="eyebrow">Project</p>
+          <p>COMP229 Web Application Development<br>Part 1 &middot; Shu Haoyang (Jack Shu)<br>Student no. 2024110172</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/footer') %>

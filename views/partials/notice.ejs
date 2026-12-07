@@ -1,0 +1,9 @@
+<% if (notice) { %>
+  <div class="notice-stack" data-notice>
+    <div class="notice notice--<%= notice.type %>" role="status">
+      <span class="notice-mark" aria-hidden="true"><%= notice.type === 'success' ? '✓' : 'i' %></span>
+      <span><%= notice.text %></span>
+      <button type="button" class="notice-close" data-notice-close aria-label="Dismiss message">&times;</button>
+    </div>
+  </div>
+<% } %>
