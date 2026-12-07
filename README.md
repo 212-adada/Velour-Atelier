@@ -2,7 +2,8 @@
 
 **COMP229 — Web Application Development · Project Part 1**  
 **Student:** Shu Haoyang (Jack Shu) · 2024110172  
-**Stack:** Node.js · Express 4 · EJS · MongoDB · Mongoose · JWT · REST
+**Stack:** Node.js · Express 4 · EJS · MongoDB · Mongoose · JWT · REST  
+**Repository:** https://github.com/212-adada/Velour-Atelier
 
 Velour Atelier is a complete boutique storefront and product studio. The public site is built with Express and EJS; the catalogue lives in MongoDB through Mongoose; JWT authentication protects every write operation; and the same catalogue is exposed through a documented REST API. The website itself supports full product CRUD through the signed-in studio, not only the API.
 
@@ -29,7 +30,7 @@ Velour Atelier is a complete boutique storefront and product studio. The public 
 ### Setup
 
 ```powershell
-git clone <your-repository-url>
+git clone https://github.com/212-adada/Velour-Atelier.git
 cd Velour-Atelier
 npm install
 Copy-Item .env.example .env
@@ -175,15 +176,12 @@ Velour-Atelier/
 
 ## GitHub
 
-The project is ready to publish as a single repository:
+The public repository is **https://github.com/212-adada/Velour-Atelier**.
 
 ```powershell
-git init
-git add .
-git commit -m "COMP229 Project Part 1 - Velour Atelier"
-git branch -M main
-git remote add origin https://github.com/<username>/Velour-Atelier.git
-git push -u origin main
+git clone https://github.com/212-adada/Velour-Atelier.git
+cd Velour-Atelier
+npm install
 ```
 
 `.env`, `node_modules`, logs and local uploads are excluded by `.gitignore`. Commit `.env.example`, not the real secret.
@@ -197,7 +195,7 @@ git push -u origin main
 - [x] Seed data and demo accounts
 - [x] Postman collection and passing Newman run
 - [x] Browser screenshots for the running application
-- [ ] Replace the GitHub placeholder with the published repository URL
+- [x] Public GitHub repository: https://github.com/212-adada/Velour-Atelier
 
 ---
 
